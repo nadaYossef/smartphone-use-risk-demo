@@ -35,6 +35,15 @@ On Windows, activate the environment with `.venv\Scripts\Activate.ps1`. The app 
 
 The app calculates ratios such as social media time per screen hour, notifications per screen hour, and screen time relative to sleep. It constructs a one-row DataFrame in the order required by the fitted classifier. Feature names absent from the app's input mapping receive zero. The UI displays the classifier's positive-class probability as a percentage, with **Low** below 35%, **Moderate** from 35% to below 70%, and **High** from 70% upward.
 
+### From inputs to score
+
+```mermaid
+flowchart TD
+  A[Usage and sleep inputs] --> B[Feature ratios]
+  B --> C[Gradient-boosting classifier]
+  C --> D[Model score and display category]
+```
+
 ## Repository contents
 
 | File | Purpose |
