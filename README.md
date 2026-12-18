@@ -29,7 +29,8 @@ On Windows, activate the environment with `.venv\Scripts\Activate.ps1`. The app 
 | Sleep | 7 h |
 | Notifications and app opens | 50 and 30 |
 | Weekend and gender | No, Female |
-| App result | 0.7%, Low |
+
+The app shows the model's score and a Low / Moderate / High category for these inputs. An earlier version of this README quoted a score of 0.7% here; it was not re-checked against the current model file, so it has been removed.
 
 ## How it works
 
@@ -58,4 +59,11 @@ The modeling notebook references the [Smartphone Usage and Addiction Analysis da
 
 ## Interpretation
 
-The score reflects the saved model and its feature assumptions. The labels depend on fixed UI thresholds. The project has no clinical validation or demonstrated calibration and should be used as a machine-learning demonstration.
+The score reflects the saved model and its feature assumptions. The labels depend on fixed UI thresholds (35% and 70%) that were not tuned for any cost of a wrong answer. The project has no clinical validation or demonstrated calibration and should be used as a machine-learning demonstration.
+
+Limits worth knowing:
+
+- **The dataset looks generated.** Value ranges are uniform-like, notifications have no relation to the label, and 70.8% of rows are labelled "addicted". Its origin is not documented, so the results do not describe real people. The test AUC of about 0.99 reflects this, not real-world accuracy.
+- **Some model inputs are not asked for.** The model was trained with stress level and academic-impact fields; the app does not collect them and sets them to 0. Scores therefore assume the lowest stress and no academic impact.
+- "Addicted" is a label in the data file, not a diagnosis.
+- `scaler.pkl` and `smartphone_model.pkl` are leftovers from experiments; the app uses only `gbc_model.pkl`. Load pickle files only from sources you trust.
